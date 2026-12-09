@@ -1,25 +1,28 @@
-Soul Blueprint — Web Programming Project
+Soul Blueprint — 性格測驗插圖版
 
-【如何開啟網站】
-1. 解壓縮 ZIP 檔案。
-2. 打開 Soul_Blueprint_Website 資料夾。
-3. 直接雙擊 index.html，即可在 Chrome 或 Edge 操作網站。
-4. 如果要編輯程式，開啟 VS Code → File → Open Folder → 選取該資料夾。
-   若有安裝 Live Server，可在 index.html 按右鍵 → Open with Live Server。
-   不需要安裝 Node.js、資料庫或其他套件，也不需要連線。
+【開始測驗】
+1. 下載或複製此 repository，將所有檔案放在同一個資料夾。
+2. 用 Chrome 或 Edge 開啟 index.html；也可以在 VS Code 開啟整個資料夾，
+   對 index.html 按右鍵，選 Open with Live Server。
+3. 點 Begin your journey，答完 8 題後點 View my result。
+4. 結果頁會顯示最高分的性格、對應插圖、特質、反思建議與四種性格的分數。
+   點 Retake quiz 可清除作答並回到首頁。
+
+【計分與插圖】
+每個答案會為對應性格加 1 分。作答時可回上一題修改，
+最後才統計分數。同分時，每個並列最高分的性格都有自己的結果卡和插圖。
+
+The Doer（行動者）：火焰
+The Observer（觀察者）：眼睛與軌道
+The Guardian（守護者）：愛心盾牌
+The Explorer（探索者）：指南針
 
 【檔案說明】
-index.html：網站架構（首頁、測驗、結果）。
-style.css：黑金視覺、Flexbox、響應式版面與動畫。
-script.js：8 道題目的陣列、事件監聽、DOM 更新、前後題操作、計分與重測。
+index.html：首頁、測驗及結果頁的結構。
+style.css：黑金配色、響應式版面及結果圖卡樣式。
+script.js：題庫、前後題操作、計分、重測與結果卡。
+result-art.js：四種性格的圖案與配色，由瀏覽器直接繪製插圖。
+README.txt：使用及檔案說明。
 
-【計分】
-每個答案對應 Doer / Observer / Guardian / Explorer 其中一種，計 1 分。
-8 題作答後，統計四種性格分數，最高分為結果；同分時顯示所有最高分類型。
-答案可以回上一題修改，最後才統計分數，避免重複計分。
-重測會清空作答及結果，回到首頁。
-
-【報告展示】
-開啟首頁 → Begin your journey → 選擇答案 → Continue → View my result → Retake quiz。
-所有網頁介面為英文。此網站為純前端專題，沒有帳號、後端或資料庫。
-測驗為自訂規則，僅供娛樂與自我探索，並非心理診斷或經驗證的心理測驗。
+網站介面為英文。測驗與繪圖皆在瀏覽器執行，可離線作答。
+本測驗使用自訂規則，供娛樂與自我探索。

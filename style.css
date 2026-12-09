@@ -3,3 +3,12 @@
 @media(max-width:900px){.site-shell{padding:0 36px}.hero{gap:28px;min-height:460px;padding:54px 0}.hero-art{flex-basis:40%}.home-bottom{gap:14px}.archetype-strip{justify-content:flex-start;gap:12px 22px}.site-footer{flex-wrap:wrap}}
 @media(max-width:650px){.site-shell{padding:0 22px}.site-header{padding:18px 0}.brand{font-size:10px;letter-spacing:1.5px;gap:7px}.header-tag{font-size:9px;letter-spacing:1px}.hero{flex-direction:column;align-items:stretch;gap:28px;padding:38px 0 25px;min-height:0}.hero-content{flex:auto}h1{font-size:clamp(57px,14vw,85px);letter-spacing:-2px}.hero-art{flex:auto;max-width:245px;width:76%;align-self:center}.hero-art p{font-size:9px;letter-spacing:2px}.intro{font-size:15px}.primary{min-height:50px;padding:12px 18px}.home-bottom{display:block;padding:19px 0 24px}.archetype-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:15px}.site-footer{font-size:10px;line-height:1.5;padding:15px 0}.quiz-screen,.result-screen{padding:30px 0}.answer{padding:12px;gap:10px;font-size:14px}.score-panel{padding:15px}.score-row{grid-template-columns:103px 1fr 24px;gap:8px}.score-panel h3{font-size:18px}.score-panel .small-label{font-size:9px;letter-spacing:1px}.result-card{padding:16px}.section-top{gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.result-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}

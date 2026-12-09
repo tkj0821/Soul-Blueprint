@@ -129,7 +129,7 @@ function showResult() {
     const traits = document.createElement('div'); traits.className = 'traits';
     a.traits.forEach(trait => { const el = document.createElement('span'); el.className = 'trait'; el.textContent = trait; traits.append(el); });
     const advice = document.createElement('p'); const label = document.createElement('strong'); label.textContent = 'A moment of reflection: '; advice.append(label, a.advice);
-    card.append(title, desc, traits, advice);
+    card.append(createResultImage(type), title, desc, traits, advice);
     $('result-cards').append(card);
   });
   $('score-list').replaceChildren();
