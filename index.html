@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14120f">
+  <title>Soul Blueprint — Discover Your Mind's Sanctuary</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" id="brand"><span class="brand-mark" aria-hidden="true">✧</span> SOUL BLUEPRINT</a>
+      <span class="header-tag">A JOURNEY WITHIN</span>
+    </header>
+    <main id="main">
+      <section id="home" class="screen home-screen" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-content">
+            <p class="eyebrow"><span></span> THE ART OF SELF-DISCOVERY</p>
+            <h1 id="home-title" tabindex="-1">Soul<br>Blueprint<span class="gold">.</span></h1>
+            <p class="hero-subtitle">Discover Your Mind's Sanctuary</p>
+            <p class="intro">Every choice reveals a little more about you. Explore how you respond to everyday situations and discover your inner archetype.</p>
+            <button class="primary" id="start-btn">Begin your journey <span aria-hidden="true">→</span></button>
+            <div class="quiz-meta"><span>8 questions</span><i></i><span>2–3 minutes</span><i></i><span>No sign-up</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 420 420" class="compass">
+              <defs><radialGradient id="halo"><stop stop-color="#b69861" stop-opacity=".19"/><stop offset="1" stop-color="#b69861" stop-opacity="0"/></radialGradient></defs>
+              <circle cx="210" cy="210" r="205" fill="url(#halo)"/>
+              <g fill="none" stroke="currentColor">
+                <circle cx="210" cy="210" r="173" opacity=".32"/><circle cx="210" cy="210" r="161" opacity=".65" stroke-dasharray="1 7"/>
+                <circle cx="210" cy="210" r="139" opacity=".44"/><circle cx="210" cy="210" r="112" opacity=".32"/>
+                <path d="M210 37V383M37 210H383M88 88L332 332M332 88L88 332" opacity=".21"/>
+                <path d="M210 62L244 176L358 210L244 244L210 358L176 244L62 210L176 176Z" stroke-width="1.3"/>
+                <path d="M210 106L314 210L210 314L106 210Z" opacity=".6"/>
+                <path d="M210 144L229 191L276 210L229 229L210 276L191 229L144 210L191 191Z" fill="#a68a55" fill-opacity=".13" stroke-width="1.5"/>
+                <circle cx="210" cy="210" r="25"/><circle cx="210" cy="210" r="8" fill="currentColor"/>
+                <path d="M210 26l5 9-5 9-5-9zM210 376l5 9-5 9-5-9zM26 210l9-5 9 5-9 5zM376 210l9-5 9 5-9 5z" fill="currentColor"/>
+              </g>
+              <g font-size="10" fill="currentColor" text-anchor="middle" letter-spacing="2"><text x="210" y="18">I</text><text x="402" y="214">II</text><text x="210" y="410">III</text><text x="18" y="214">IV</text></g>
+            </svg>
+            <p>FOUR PATHS · ONE JOURNEY</p>
+          </div>
+        </div>
+        <div class="home-bottom"><span class="small-label">THE FOUR ARCHETYPES</span><div class="archetype-strip"><span>✦ &nbsp; The Doer</span><span>◉ &nbsp; The Observer</span><span>♡ &nbsp; The Guardian</span><span>◇ &nbsp; The Explorer</span></div></div>
+      </section>
+      <section id="quiz" class="screen quiz-screen" hidden aria-labelledby="question-text">
+        <div class="section-top"><span class="eyebrow">THE JOURNEY</span><span id="question-count" class="count"></span></div>
+        <div id="progress-track" class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="progress-bar"></div></div>
+        <p class="small-label" id="question-category"></p>
+        <h2 id="question-text" tabindex="-1"></h2>
+        <p class="question-hint">Choose the response that feels most natural to you.</p>
+        <div id="answers" class="answers" role="group" aria-label="Answer choices"></div>
+        <div class="quiz-actions"><button id="back-btn" class="text-button" type="button">← Previous</button><button id="next-btn" class="primary" type="button" disabled>Continue <span aria-hidden="true">→</span></button></div>
+        <p class="quiet">There are no right or wrong answers.</p>
+      </section>
+      <section id="result" class="screen result-screen" hidden aria-labelledby="result-heading">
+        <p class="eyebrow centered">YOUR SOUL BLUEPRINT</p>
+        <div class="result-emblem" id="result-emblem" aria-hidden="true"></div>
+        <p class="small-label centered" id="result-label">YOUR ARCHETYPE</p>
+        <h2 id="result-heading" tabindex="-1"></h2>
+        <p class="result-intro" id="result-intro"></p>
+        <div id="result-cards" class="result-cards"></div>
+        <div class="score-panel"><div class="section-top"><h3>Your response profile</h3><span class="small-label">8 ANSWERS</span></div><div id="score-list"></div></div>
+        <div class="result-actions"><button class="primary" id="retake-btn">Retake quiz <span aria-hidden="true">↻</span></button></div>
+      </section>
+      <noscript><p class="notice">Please enable JavaScript in your browser to take the quiz.</p></noscript>
+    </main>
+    <footer class="site-footer"><span>SOUL BLUEPRINT &nbsp; / &nbsp; WEB PROGRAMMING PROJECT</span><span>For entertainment and self-reflection only. Not a psychological assessment.</span></footer>
+  </div>
+</body>
+</html>
