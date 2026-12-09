@@ -5,8 +5,8 @@ const questions = [
   { category: 'Teamwork', text: 'Your group project is falling behind. How do you respond?', choices: [ ['guardian', 'Check in with everyone and offer support.'], ['doer', 'Take the lead and set clear next steps.'], ['explorer', 'Suggest a new way to organize the work.'], ['observer', 'Identify what is causing the delay first.'] ] },
   { category: 'Social situations', text: 'You arrive at a gathering where you know very few people. What feels natural?', choices: [ ['explorer', 'Wander around and see where the evening takes me.'], ['guardian', 'Find someone who seems left out and say hello.'], ['observer', 'Observe the atmosphere before joining a conversation.'], ['doer', 'Introduce myself and start a conversation.'] ] },
   { category: 'Pressure', text: 'You have several deadlines coming up. What is your first step?', choices: [ ['observer', 'Review each task and carefully plan my time.'], ['explorer', 'Try a different routine to find what works.'], ['doer', 'Start the most urgent task immediately.'], ['guardian', 'Coordinate with others and ask for support if needed.'] ] },
-  { category: 'Conflict', text: 'Two friends disagree about a decision. What would you usually do?', choices: [ ['doer', 'Suggest a practical solution to move things forward.'], ['guardian', 'Listen to both sides and look for common ground.'], ['observer', 'Understand the reasons behind each point of view.'], ['explorer', 'Offer a new option that neither has considered.'] ] },
-  { category: 'New challenges', text: 'You are asked to learn something completely unfamiliar. How do you begin?', choices: [ ['explorer', 'Experiment and discover things along the way.'], ['observer', 'Read the instructions and learn the basics first.'], ['guardian', 'Find someone to learn and practice with.'], ['doer', 'Start a small task and learn by doing.'] ] },
+  { category: 'Conflict', text: 'Two friends disagree about a decision. What would you usually do?', choices: [ ['doer', 'Suggest a practical solution.'], ['guardian', 'Help both friends feel heard.'], ['observer', 'Analyze why they disagree.'], ['explorer', 'Suggest a new approach.'] ] },
+  { category: 'New challenges', text: 'You are asked to learn something completely unfamiliar. How do you begin?', choices: [ ['explorer', 'Try different methods.'], ['observer', 'Study the basics first.'], ['guardian', 'Learn with others.'], ['doer', 'Set a goal and take action.'] ] },
   { category: 'Free time', text: 'You unexpectedly have a whole afternoon free. What would you choose?', choices: [ ['guardian', 'Spend quality time with someone I care about.'], ['explorer', 'Visit a new place or try something different.'], ['doer', 'Finish something I have been meaning to do.'], ['observer', 'Enjoy a quiet activity and reflect on my thoughts.'] ] },
   { category: 'Decision-making', text: 'You have to make an important decision. What matters most to you?', choices: [ ['observer', 'Understanding the facts and possible consequences.'], ['doer', 'Taking a clear step toward my goal.'], ['explorer', 'Keeping my options open and being willing to adapt.'], ['guardian', 'Considering how the decision affects other people.'] ] }
 ];
@@ -37,6 +37,7 @@ function resetQuiz() {
   userAnswers = Array(questions.length).fill(null);
   $('result-cards').replaceChildren();
   $('score-list').replaceChildren();
+  $('copy-status').textContent = '';
   $('progress-bar').style.width = '0%';
   $('progress-track').setAttribute('aria-valuenow', '0');
 }
@@ -144,7 +145,40 @@ function showResult() {
   $('result-heading').focus({preventScroll:true});
 }
 
-function goHome() { resetQuiz(); showScreen('home'); $('home-title').focus({preventScroll:true}); }
+async function copyResult() {
+  const { scores, winners } = calculateScores(userAnswers);
+  const names = winners.map(type => archetypes[type].name).join(' & ');
+  const lines = [`My Soul Blueprint result: ${names}`];
+  for (const [type, score] of Object.entries(scores)) {
+    const percentage = score / questions.length * 100;
+    lines.push(`${archetypes[type].name}: ${percentage}% (${score}/${questions.length})`);
+  }
+  lines.push('https://tkj0821.github.io/Soul-Blueprint/');
+
+  const button = $('copy-result-btn');
+  const status = $('copy-status');
+  button.disabled = true;
+  status.textContent = '';
+  try {
+    await navigator.clipboard.writeText(lines.join('\n'));
+    if (!$('result').hidden) status.textContent = 'Copied!';
+  } catch {
+    if (!$('result').hidden) status.textContent = 'Could not copy your result. Please check your browser’s clipboard permissions and try again.';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function goHome() {
+  const hasAnswers = userAnswers.some(answer => answer !== null);
+  if (!$('quiz').hidden && hasAnswers &&
+      !window.confirm('Leave this quiz? Your current answers will be lost.')) {
+    return;
+  }
+  resetQuiz();
+  showScreen('home');
+  $('home-title').focus({preventScroll:true});
+}
 $('start-btn').addEventListener('click', startQuiz);
 $('next-btn').addEventListener('click', nextQuestion);
 $('back-btn').addEventListener('click', () => {
@@ -153,3 +187,4 @@ $('back-btn').addEventListener('click', () => {
 });
 $('retake-btn').addEventListener('click', goHome);
 $('brand').addEventListener('click', event => { event.preventDefault(); goHome(); });
+$('copy-result-btn').addEventListener('click', copyResult);

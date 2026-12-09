@@ -65,7 +65,11 @@
         <p class="result-intro" id="result-intro"></p>
         <div id="result-cards" class="result-cards"></div>
         <div class="score-panel"><div class="section-top"><h3>Your response profile</h3><span class="small-label">8 ANSWERS</span></div><div id="score-list"></div></div>
-        <div class="result-actions"><button class="primary" id="retake-btn">Retake quiz <span aria-hidden="true">↻</span></button></div>
+        <div class="result-actions">
+          <button class="primary" id="copy-result-btn" type="button">Copy my result</button>
+          <button class="primary" id="retake-btn">Retake quiz <span aria-hidden="true">↻</span></button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
       </section>
       <noscript><p class="notice">Please enable JavaScript in your browser to take the quiz.</p></noscript>
     </main>
